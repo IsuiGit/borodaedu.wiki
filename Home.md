@@ -1,1 +1,2 @@
-Wiki starts here: https://github.com/IsuiGit/borodaedu/wiki/BorodaEDU
+Greeting: github.com/IsuiGit/borodaedu/wiki/BorodaEDU
+Map: github.com/IsuiGit/borodaedu/wiki/sitemap
