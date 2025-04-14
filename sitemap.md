@@ -6,4 +6,4 @@
 ## Начнем?
 
 1. [Основы IT](https://github.com/IsuiGit/borodaedu/wiki/Основы-IT). С чем его едят и что нужно осознать?
-2. [Основы программирования](https://github.com/IsuiGit/borodaedu/wiki/%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F) или чем отличаются академические программисты от "уличных"?
+2. [Основы образования](https://github.com/IsuiGit/borodaedu/wiki/%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D1%8B-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F) или чем отличаются академические программисты от "уличных"?
