@@ -10,7 +10,7 @@ Shared references in Rust disallow mutation by default, and Arc is no exceptio
 Note: This type is only available on platforms that support atomic loads and stores of pointers, which includes all platforms that support the `std` crate but not all those which only support alloc. This may be detected at compile time using #[cfg(target_has_atomic = "ptr")].
 ```
 
-Потокобезопасный указатель подсчета ссылок. «Arc» означает «Atomically Reference Counted» (атомарный подсчет ссылок).
+Потокобезопасный указатель подсчета ссылок «Arc» означает «Atomically Reference Counted» (атомарный подсчет ссылок).
 
 ## Создание Arc объекта
 
@@ -55,4 +55,41 @@ fn main() {
  
     println!("Data: {:?}", data.lock().unwrap()); // Data: 44
 }
+```
+
+# Использование Arc&Mutex в многопоточных программах
+
+Допустим, у нас есть программа, которая каждую итерацию своей работы обновляет информацию о состоянии системы и хранит эти данные в структуре. Следовательно, у нас есть основной цикл работы программы, в котором происходит взаимодействие пользователя с интерфейсом и отдельный процесс обновления данных, который должен происходить каждые n секунд, вне зависимости от действий пользователя.
+
+Пример такой функции:
+
+cli.rs
+```rust
+use std::{
+    ...
+    sync::{Arc, Mutex},
+    sync::atomic::{AtomicBool, Ordering}
+};
+
+...
+
+pub fn run(sys: machine::SystemInfo){
+        let mut _sys = Arc::new(Mutex::new(sys)); // создание указателя на изменяемую структуру sys, обернутую в mutex, для устранения "гонки" между вызовами
+        let run = Arc::new(AtomicBool::new(true)); // создание атомарной логической переменной для управления процессом (если run = false, то процесс сбора данных будет остановлен
+        let task = { // создаем "задачу" - участок кода, который будет отправлен в отдельный поток выполнения
+            let _sys = Arc::clone(&_sys);
+            move || {
+                let mut sys = _sys.lock().unwrap();
+                sys.update();
+            }
+        };
+        // передаем управление над "задачей" обновления данных в корневую структуру на запуск в поток выполнения
+        core::run_mut_task(task, Arc::clone(&run));
+        ...
+}
+```
+
+core.rs
+```rust
+
 ```
