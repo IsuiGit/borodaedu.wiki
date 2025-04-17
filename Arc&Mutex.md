@@ -63,7 +63,7 @@ fn main() {
 
 Пример такой функции:
 
-cli.rs
+_cli.rs_
 ```rust
 use std::{
     ...
@@ -89,7 +89,27 @@ pub fn run(sys: machine::SystemInfo){
 }
 ```
 
-core.rs
+_core.rs_
 ```rust
+use std::{
+    sync::Arc,
+    thread,
+    time::Duration,
+    sync::atomic::{AtomicBool, Ordering},
+};
 
+...
+
+pub fn run_mut_task<F>(mut task: F, run: Arc<AtomicBool>) // создадим функцию, которая будет принимать в себя в качестве аргумента другую функцию - "задачу", и состояние выполнения (переменную run, созданную в cli)
+where
+    F: FnMut() + Send + 'static,
+{
+    thread::spawn(move || { // создаём поток выполнения
+        while run.load(Ordering::SeqCst) { // получаем состояние переменной run. Если она всё ещё true - выполняем задачу и отправляем поток в сон на 1 секунду
+            task();
+            thread::sleep(Duration::from_secs(1));
+        }
+        println!("\nsystem::run_mut_task ended succesefully\n"); // если поток выполнения окончен - выводим об этом сообщение в консоль
+    });
+}
 ```
