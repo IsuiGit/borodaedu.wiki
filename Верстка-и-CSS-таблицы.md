@@ -24,9 +24,6 @@
 - Выберите `Get embeded code`
 - Скопируйте строку подключения из раздела `@import` в ваш css файл (прим.: `@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap')`);
 - Добавьте в стиль вашего тега `body` строку подключения шрифта (прим.: `font-family: "JetBrains Mono", monospace;`)
-```css
-
-```
 
 # Структура landing page
 - Заголовок (главный экран) + навигационная панель<br>
