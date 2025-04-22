@@ -24,3 +24,4 @@ UML (Unified Modeling Language) переводится как «унифицир
 ![Диаграмма без названия drawio](https://github.com/user-attachments/assets/7064e2da-0975-4994-b15b-369a12872e70)
 
 # Примеры диаграмм
+![Interface](https://github.com/user-attachments/assets/a7332582-a653-4da6-b6f3-6e8ba68e0e6b)
