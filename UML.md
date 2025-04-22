@@ -20,4 +20,7 @@ UML (Unified Modeling Language) переводится как «унифицир
 # Как устроена диаграмма UML
 [тык](https://prog-cpp.ru/uml-classes/)
 
-# 
+# Виды диаграмм
+![Диаграмма без названия drawio](https://github.com/user-attachments/assets/7064e2da-0975-4994-b15b-369a12872e70)
+
+# Примеры диаграмм
